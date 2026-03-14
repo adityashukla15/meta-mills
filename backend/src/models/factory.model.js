@@ -1,20 +1,18 @@
-const { applyTimestamps } = require("./user.model")
+const mongoose = require('mongoose')
 
-const mongoose=required('mongoose')
-
-const factorySchema=new mongoose.Schema({
-    factoryName:{
-        type:String,
-        required:true,
+const factorySchema = new mongoose.Schema({
+    factoryName: {
+        type: String,
+        required: true,
     },
-    location:{
-        type:String,
+    location: {
+        type: String,
     },
-    owner:{
-        type:String,
-        required:true,
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,  // Reference user _id
+        ref: "User",
+        required: true,
     }
+}, { timestamps: true }) // small 's' in timestamps
 
-},{timeStamps:true})
-
-module.exports=mongoose.model('Factory',factorySchema)
+module.exports = mongoose.model('Factory', factorySchema)
